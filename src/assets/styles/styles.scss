@@ -1,0 +1,63 @@
+@use "fonts";
+@use "mixins";
+@use "variables";
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  height: 100%;
+}
+app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+app-layout router-outlet {
+  flex: 1 0 auto;
+}
+
+app-footer {
+  flex: 0 0 auto;
+}
+
+body {
+  font-family: Montserrat, sans-serif;
+  font-weight: 400;
+  color: variables.$text-color;
+  font-size: 16px;
+}
+
+.container {
+  max-width: variables.$container-width;
+  margin: 0 auto;
+}
+
+.number {
+  width: 150px;
+}
+
+.full-name {
+  width: 500px;
+}
+.status {
+  width: 250px;
+}
+.input {
+  border: none;
+  background-color: transparent;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  color: variables.$title-text-color;
+  outline: none;
+  &::placeholder {
+    color: rgba(66, 69, 81, 0.8);
+  }
+}

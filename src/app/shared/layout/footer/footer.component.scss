@@ -1,0 +1,119 @@
+@use "../../../../assets/styles/variables";
+@use "../../../../assets/styles/mixins";
+
+.footer {
+  background-color: variables.$title-text-color;
+  padding: 60px;
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    .logo {
+      @include mixins.logo-styles();
+      margin-bottom: 40px;
+    }
+
+    .socials {
+      max-width: 245px;
+
+      .socials-links {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        list-style: none;
+
+        .social-link {
+          cursor: pointer;
+          margin-left: 20px;
+          &:first-child {
+            margin-left: 0;
+          }
+
+          &:nth-child(3) {
+            a {
+              svg {
+                transition: all .3s ease-in;
+                opacity: 60%;
+              }
+
+              &:hover {
+                svg {
+                  opacity: 100%;
+                }
+              }
+            }
+          }
+
+          a {
+            svg {
+              g {
+                transition: all .3s ease-in;
+              }
+            }
+
+            &:hover {
+              svg {
+                g {
+                  opacity: 100%;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.rights-footer-block {
+  background-color: rgba(30, 33, 44, 0.95);
+  padding: 18px 0;
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .rights-text {
+      font-size: 12px;
+      color: variables.$white-color;
+      display: flex;
+      align-items: center;
+
+      a {
+        text-decoration: none;
+        cursor: pointer;
+        margin: 0 3px;
+        color: variables.$white-color;
+        transition: opacity .3s ease-in;
+
+        &:hover {
+          opacity: 80%;
+        }
+      }
+
+      svg {
+        margin: 0 3px;
+        cursor: pointer;
+        animation: pulse 1s infinite;
+      }
+    }
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,55 @@
+@use "variables";
+
+@mixin logo-styles() {
+  cursor: pointer;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  img {
+    width: 100%;
+    transition: opacity .3s ease-in;
+  }
+
+  &:hover {
+    img {
+      opacity: 80%;
+    }
+  }
+}
+
+@mixin bg-color-styles() {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: variables.$gradient-color;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.2;
+    z-index: -1;
+  }
+}
+
+@mixin button-styles($bg: variables.$gradient-color, $txtC: variables.$white-color, $width: 201px) {
+  border-radius: 4px;
+  background-image: $bg;
+  cursor: pointer;
+  color: $txtC;
+  font-weight: 700;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid transparent;
+  background-clip: border-box;
+  width: $width;
+  text-decoration: none;
+  text-align: center;
+  transition: all .3s ease-in;
+  &:hover {
+    transform: scale(1.05);
+  }
+}

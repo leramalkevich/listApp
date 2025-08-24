@@ -1,0 +1,44 @@
+@use "../../../../assets/styles/variables";
+@use "../../../../assets/styles/mixins";
+
+.header {
+  padding: 20px 0;
+  @include mixins.bg-color-styles;
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .header-navigation {
+      display: flex;
+      align-items: center;
+      .logo {
+        @include mixins.logo-styles();
+      }
+      .menu {
+        margin-left: 100px;
+        ul {
+          display: flex;
+          align-items: center;
+          list-style: none;
+          .menu-link {
+            margin-right: 40px;
+            cursor: pointer;
+            &:last-child {
+              margin-right: 0;
+            }
+            a {
+              text-decoration: none;
+              font-weight: 700;
+              font-size: 16px;
+              color: variables.$text-color;
+              transition: all .3s ease-in;
+              &:hover {
+                color: variables.$primary-color;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

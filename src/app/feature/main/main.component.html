@@ -1,0 +1,47 @@
+<section class="main">
+  <div class="container">
+    <div class="main-title">Show the list of clients</div>
+    <div class="navigation">
+      <div class="find-block" #searchingBlock>
+        <div class="input-block">
+          <input type="text" class="input" placeholder="Search by name" #inputElement (input)="onInput($event)">
+          <svg (click)="resetSearch()" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+            <!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+            <path
+              d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z"/>
+          </svg>
+        </div>
+
+        <button class="button" (click)="findClient(inputElement.value)">Search</button>
+      </div>
+      <div class="filter-buttons">
+        <button class="button" (click)="onlyActive()">Show only active</button>
+        <button class="button" (click)="onlyUnActive()">Show only unactive</button>
+      </div>
+    </div>
+    <div class="clients-list">
+      <div class="table-header">
+        <tr>
+          <th class="number">
+            <div>№</div>
+          </th>
+          <th class="full-name">
+            <div>Client's full name</div>
+          </th>
+          <th class="status">
+            <div>Client's status</div>
+          </th>
+        </tr>
+      </div>
+      <div class="table-data">
+        <tr *ngFor="let client of clients; let i = index" (click)="showEmail(client)">
+          <th class="number">{{i + 1}}</th>
+          <th class="full-name">{{client.name}}</th>
+          <th class="status">{{client.active ? 'active' : 'not active'}}</th>
+        </tr>
+      </div>
+    </div>
+  </div>
+</section>
+
+<pop-up></pop-up>
